@@ -1,0 +1,5 @@
+{
+  "name": "COMTRACK - Advanced Data Sheet Analyzer",
+  "description": "A high-performance supply chain data analysis tool for managing goods ready quantities, sales orders, production orders, and batch tracking with advanced filtering and preview capabilities.",
+  "requestFramePermissions": []
+}
