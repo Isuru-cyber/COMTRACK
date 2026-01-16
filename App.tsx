@@ -7,15 +7,17 @@ import DataTable from './components/DataTable';
 import DataUpload from './components/DataUpload';
 import BulkSearch from './components/BulkSearch';
 import Instructions from './components/Instructions';
+import InstructionsV2 from './components/InstructionsV2';
 import Settings from './components/Settings';
 
-type AppTab = 'preview' | 'advanced' | 'bulk' | 'instructions' | 'settings';
+type AppTab = 'preview' | 'advanced' | 'bulk' | 'instructions' | 'instructionsV2' | 'settings';
 
 const App: React.FC = () => {
   const [data, setData] = useState<DataRow[]>([]);
   const [mainFilteredData, setMainFilteredData] = useState<DataRow[]>([]);
   const [standaloneFilteredData, setStandaloneFilteredData] = useState<DataRow[]>([]);
   const [instructionsData, setInstructionsData] = useState<InstructionRow[]>([]);
+  const [instructionsV2Data, setInstructionsV2Data] = useState<InstructionRow[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
   const [loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState<AppTab>('preview');
@@ -237,6 +239,7 @@ const App: React.FC = () => {
     setMainFilteredData([]);
     setStandaloneFilteredData([]);
     setInstructionsData([]);
+    setInstructionsV2Data([]);
     setIsLoaded(false);
     setActiveTab('preview');
   };
@@ -312,6 +315,7 @@ const App: React.FC = () => {
             {[
               { id: 'preview', label: 'Dashboard', icon: Icons.Table },
               { id: 'instructions', label: 'Instructions', icon: Icons.ClipboardList },
+              { id: 'instructionsV2', label: 'Instructions-V2', icon: Icons.ClipboardList },
               { id: 'advanced', label: 'Advanced Filter', icon: Icons.Filter },
               { id: 'bulk', label: 'Bulk Filter', icon: Icons.Search },
               { id: 'settings', label: 'Settings', icon: Icons.Search }
@@ -337,6 +341,13 @@ const App: React.FC = () => {
                 dataSheet={data} 
                 instructions={instructionsData} 
                 setInstructions={setInstructionsData} 
+              />
+            )}
+            {activeTab === 'instructionsV2' && (
+              <InstructionsV2
+                dataSheet={data}
+                instructions={instructionsV2Data}
+                setInstructions={setInstructionsV2Data}
               />
             )}
             {activeTab === 'settings' && <Settings settings={pageSettings} onUpdate={updateSettings} />}
